@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-ip-lib-conformance",
+    "description": "The PHP oracle for laravel-rust-ip-lib's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "mlocati/ip-lib": "1.22.3"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
