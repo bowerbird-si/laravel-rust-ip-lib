@@ -1,0 +1,19 @@
+tagline = "Rust port of mlocati/ip-lib for IP networks and Laravel allowlist validation."
+lead = "Test a peer against an allowed subnet or calculate the exact networks between two addresses."
+install = "cargo add laravel-rust-ip-lib@0.1"
+
+[[feature]]
+title = "Address parsing"
+text = "Read IPv4 and IPv6 literals with optional ports, zone IDs and reverse DNS names."
+
+[[feature]]
+title = "Network membership"
+text = "Compare single addresses, CIDR subnets and wildcard patterns within the same family."
+
+[[feature]]
+title = "Exact sizes"
+text = "Count the addresses in an IPv6 network as a decimal string."
+
+[[feature]]
+title = "Laravel validation"
+text = "Require canonical input and membership in a configured network."

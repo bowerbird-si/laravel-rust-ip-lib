@@ -1,0 +1,23 @@
+[package]
+name = "laravel-rust-ip-lib-core"
+description = "Rust port of mlocati/ip-lib: IPv4 and IPv6 addresses and networks without framework dependencies. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-ip-lib-core"
+readme = "README.md"
+keywords = ["laravel", "ip-lib", "mlocati"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1"

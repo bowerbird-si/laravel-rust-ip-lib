@@ -23,19 +23,173 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 77
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-30
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of mlocati/ip-lib"
-status = "planned"
+id = "address"
+upstream = "Factory::parseAddressString, IPv4/IPv6::parseString and deprecated fromString flags"
+status = "diverged"
 core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#loopback"]
+reason = "Literals and decimal offsets are limited to 4096 bytes to bound parsing work."
+
+[[ability]]
+id = "port"
+upstream = "MAY_INCLUDE_PORT"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#port"]
+
+[[ability]]
+id = "zone"
+upstream = "MAY_INCLUDE_ZONEID"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#zone"]
+
+[[ability]]
+id = "notation"
+upstream = "IPV4_MAYBE_NON_DECIMAL, toOctal, toHexadecimal"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#octal"]
+
+[[ability]]
+id = "short"
+upstream = "IPV4ADDRESS_MAYBE_NON_QUAD_DOTTED"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#short"]
+
+[[ability]]
+id = "compact"
+upstream = "IPV4SUBNET_MAYBE_COMPACT"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#compact"]
+
+[[ability]]
+id = "reverse"
+upstream = "ADDRESS_MAYBE_RDNS, getReverseDNSLookupName"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#reverse"]
+
+[[ability]]
+id = "binary"
+upstream = "addressFromBytes, fromWords, getBytes, getWords, getBits and getNumberOfBits"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#words"]
+
+[[ability]]
+id = "format"
+upstream = "toString, getComparableString, getAddressType and Type::getName"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#words"]
+
+[[ability]]
+id = "mapped"
+upstream = "toIPv6IPv4Mapped, toIPv4, toMixedIPv6IPv4String"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#mapped"]
+
+[[ability]]
+id = "transition"
+upstream = "toIPv6, toIPv4 and Subnet::get6to4"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#transition"]
+
+[[ability]]
+id = "arithmetic"
+upstream = "add, shift, getAddressAtOffset, getNextAddress and getPreviousAddress"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#carry"]
+
+[[ability]]
+id = "assigned"
+upstream = "getReservedRanges, getDefaultReservedRangeType, AssignedRange exceptions and getRangeType"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#exception"]
+
+[[ability]]
+id = "single"
+upstream = "Factory::parseRangeString, Single::fromAddress and parseString"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#loopback"]
+
+[[ability]]
+id = "subnet"
+upstream = "Subnet::parseString, getSubnetMask, getNetworkPrefix and asSubnet"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#subnet"]
+
+[[ability]]
+id = "pattern"
+upstream = "Pattern::parseString, asPattern, wildcard expansion and formatting"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#pattern"]
+
+[[ability]]
+id = "membership"
+upstream = "matches, contains and containsRange"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#subnet"]
+
+[[ability]]
+id = "bounds"
+upstream = "getStartAddress, getEndAddress, getComparableStartString and getComparableEndString"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#subnet"]
+
+[[ability]]
+id = "size"
+upstream = "getSize, getExactSize and range getAddressAtOffset"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#whole"]
+
+[[ability]]
+id = "zones"
+upstream = "Range::getReverseDNSLookupName"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#unaligned"]
+
+[[ability]]
+id = "split"
+upstream = "split with optional forceSubnet and prefix bounds"
+status = "diverged"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#pattern"]
+reason = "Splits above 65536 results return a limit error before allocation."
+
+[[ability]]
+id = "cover"
+upstream = "Factory::getRangeFromBoundaries and getRangeFromAddresses"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#cover"]
+
+[[ability]]
+id = "blocks"
+upstream = "Factory::getRangesFromBoundaries"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-ip-lib-core/tests/conformance.rs::php", "conformance/fixtures/addresses.jsonl#cover"]

@@ -20,3 +20,12 @@ scripts/kit parity check     # fails if the committed fixtures differ from what 
 ```
 
 Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.
+
+For a larger comparison after installing the locked Composer dependencies,
+run the following from the repository root. The Go twin accepts the same
+absolute path with `IPLIB_CASES` and `go test -count=1 -run TestPHP .`.
+
+```sh
+python3 conformance/sample.py | php conformance/php/generate.php --stream > /tmp/ip-sample.jsonl
+IPLIB_CASES=/tmp/ip-sample.jsonl cargo test -p laravel-rust-ip-lib-core --test conformance php
+```

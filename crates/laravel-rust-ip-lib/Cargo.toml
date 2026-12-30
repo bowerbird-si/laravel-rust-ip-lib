@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-ip-lib"
-description = "Rust port of mlocati/ip-lib: TODO: one sentence on what laravel-rust-ip-lib does. Community package, not affiliated with Laravel."
+description = "Rust port of mlocati/ip-lib: IPv4 and IPv6 addresses, ranges and Laravel allowlist validation. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-ip-lib"
 readme = "README.md"
 keywords = ["laravel", "ip-lib", "mlocati"]
@@ -15,6 +15,12 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-ip-lib-core = { version = "0.1.0", path = "../laravel-rust-ip-lib-core" }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["macros","rt"] }
 
 [lints]
 workspace = true

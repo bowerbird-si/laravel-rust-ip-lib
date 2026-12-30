@@ -1,46 +1,41 @@
 <?php
+use IPLib\Factory as F;
+require __DIR__.'/vendor/autoload.php';
 
-// Runs every case in ../cases through mlocati/ip-lib and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
-
-declare(strict_types=1);
-
-require __DIR__ . '/vendor/autoload.php';
-
-$casesDir = dirname(__DIR__) . '/cases';
-$outDir = dirname(__DIR__) . '/fixtures';
-@mkdir($outDir, 0o755, true);
-
-$installed = json_decode((string) file_get_contents(__DIR__ . '/vendor/composer/installed.json'), true);
-$versions = [];
-foreach ($installed['packages'] ?? $installed as $package) {
-    $versions[$package['name']] = $package['version'];
-}
-ksort($versions);
-
-foreach (glob($casesDir . '/*.json') ?: [] as $file) {
-    $group = basename($file, '.json');
-    $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
-    $out = [];
-    foreach ($cases['cases'] as $case) {
-        $out[] = ['id' => $case['id'], 'out' => dispatch($case)];
+function inspectCase($c) {
+    [$s,$f,$peer] = [$c['input'],$c['flags'],$c['peer']];
+    $a=F::parseAddressString($s,$f);
+    $r=F::parseRangeString($s,$f);
+    $b=F::parseAddressString($peer,$f);
+    $out=[];
+    if ($a) {
+        $v4=$a->getAddressType()===4;
+        $out['address']=[(string)$a,$a->getComparableString(),$a->getBits(),$a->getReverseDNSLookupName(),
+            (string)$a->getNextAddress(),(string)$a->getPreviousAddress(),(string)$a->shift(-7),(string)$a->shift(9),
+            (string)($b?$a->add($b):null), (string)$a->getAddressAtOffset('-1001'),
+            ...($v4?[$a->toOctal(),$a->toOctal(true),$a->toHexadecimal(),$a->toHexadecimal(true),(string)$a->toIPv6(),(string)$a->toIPv6IPv4Mapped()]:
+            [(string)$a->toIPv4(),$a->toMixedIPv6IPv4String(),$a->toMixedIPv6IPv4String(true,true)])];
+        if ($b && $a->getAddressType()===$b->getAddressType()) {
+            $out['cover']=(string)F::getRangeFromBoundaries($a,$b);
+            if ($c['blocks']) $out['blocks']=array_map('strval',F::getRangesFromBoundaries($a,$b));
+        }
     }
-    $fixture = [
-        'generated_by' => [
-            'generator' => 'conformance/php/generate.php',
-            'php' => PHP_VERSION,
-            'packages' => $versions,
-        ],
-        'group' => $group,
-        'cases' => $out,
-    ];
-    file_put_contents("$outDir/$group.json", json_encode($fixture, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+    if ($r) {
+        $p=$r->getNetworkPrefix();
+        $out['range']=[(string)$r,$r->toString(true),$r->getComparableStartString(),$r->getComparableEndString(),
+            (string)$r->getSubnetMask(),(string)$r->asSubnet(),(string)$r->asPattern(),(string)$r->getExactSize(),
+            (string)$r->getRangeType(),(string)$r->getAddressAtOffset('-2'),(string)$r->getAddressAtOffset('2'),
+            ($b && $b->matches($r))?'yes':'no'];
+        $out['dns']=$r->getReverseDNSLookupName();
+        $out['split']=array_map('strval',$r->split(min($p+1,$r->getStartAddress()::getNumberOfBits())));
+    }
+    return $out;
 }
-
-/** @param array<string, mixed> $case */
-function dispatch(array $case): mixed
-{
-    return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
-    };
+$stream=in_array('--stream',$argv,true);
+$in=$stream?STDIN:fopen(__DIR__.'/../cases/addresses.jsonl','r');
+$out=$stream?STDOUT:fopen(__DIR__.'/../fixtures/addresses.jsonl','w');
+while (($line=fgets($in))!==false) {
+    $c=json_decode($line,true,512,JSON_THROW_ON_ERROR);
+    $c['expected']=(object)inspectCase($c);
+    fwrite($out,json_encode($c,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
 }
