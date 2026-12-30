@@ -69,6 +69,9 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-ip-lib/blob/main/do
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-ip-lib`](https://github.com/bowerbird-si/laravel-go-ip-lib): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
