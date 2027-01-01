@@ -92,15 +92,21 @@ impl Range {
                 parts.resize(4, "0")
             }
             let stars = parts.len() - j;
+            let fixed = &parts[..j];
+            let valid = if unit == 16 {
+                fixed
+                    .iter()
+                    .all(|word| word.bytes().all(|b| b.is_ascii_hexdigit()))
+            } else {
+                !fixed.iter().any(|v| v.contains('*'))
+            };
             if stars > 0
                 && stars <= count
-                && !parts[..j].iter().any(|v| v.contains('*'))
+                && valid
                 && let Ok(a) = Address::parse(&parts.join(sep), f)
                 && a.bit_len() as usize == count * unit
             {
                 let mut r = Self::network(a, ((count - stars) * unit) as u8)?;
-                // PHP keeps the literal start when a zone suffix includes wildcards.
-                r.start = a;
                 r.kind = Kind::Pattern;
                 return Ok(r);
             }

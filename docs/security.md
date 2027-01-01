@@ -9,8 +9,8 @@ for authorization. Require the exact canonical spelling, as the Laravel rule doe
 This also rejects padded octets, uppercase or expanded IPv6 spellings and extra whitespace.
 A port flag accepts arbitrary decimal digits. A zone flag discards the suffix after
 `%`. Neither validates an endpoint. Parse allowed networks with zero flags.
-A wildcard after a zone suffix can preserve host bits in the lower bound,
-while formatting and splitting use the wider network prefix.
+With zones enabled, `::1%en0:*` is the single address `::1`. A port must still
+contain digits, so `[::1]:*` is invalid.
 
 `::ffff:127.0.0.1` and `2002:7f00:1::` classify as loopback through IPv4 conversion.
 Both remain IPv6 for containment. A broad IPv6 allowlist such as `::/0` includes them.

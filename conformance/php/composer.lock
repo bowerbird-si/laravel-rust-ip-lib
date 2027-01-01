@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ac0d968e1c864c5f6406f5cd96b951a",
+    "content-hash": "73b67049e1e385271c724e620e25255f",
     "packages": [
         {
             "name": "mlocati/ip-lib",
-            "version": "1.22.3",
+            "version": "1.22.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mlocati/ip-lib.git",
-                "reference": "15e7e8f5730612b46044029e688469aec2bd5718"
+                "reference": "0e8d01dcd9c80108da35d07e4aae095f9d557333"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mlocati/ip-lib/zipball/15e7e8f5730612b46044029e688469aec2bd5718",
-                "reference": "15e7e8f5730612b46044029e688469aec2bd5718",
+                "url": "https://api.github.com/repos/mlocati/ip-lib/zipball/0e8d01dcd9c80108da35d07e4aae095f9d557333",
+                "reference": "0e8d01dcd9c80108da35d07e4aae095f9d557333",
                 "shasum": ""
             },
             "require": {
@@ -63,7 +63,7 @@
             ],
             "support": {
                 "issues": "https://github.com/mlocati/ip-lib/issues",
-                "source": "https://github.com/mlocati/ip-lib/tree/1.22.3"
+                "source": "https://github.com/mlocati/ip-lib/tree/1.22.4"
             },
             "funding": [
                 {
@@ -75,7 +75,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-27T15:38:43+00:00"
+            "time": "2027-01-01T10:15:49+00:00",
+            "published-time": "2027-01-01T10:17:41+00:00"
         }
     ],
     "packages-dev": [],
@@ -88,5 +89,5 @@
         "php": "^8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

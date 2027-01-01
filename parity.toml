@@ -4,8 +4,8 @@ schema = 1
 
 [upstream]
 package = "mlocati/ip-lib"
-version = "1.22.3"
-commit = "15e7e8f5730612b46044029e688469aec2bd5718"     # the full commit SHA of that release
+version = "1.22.4"
+commit = "0e8d01dcd9c80108da35d07e4aae095f9d557333"     # the full commit SHA of that release
 license = "MIT"
 url = "https://github.com/mlocati/ip-lib"
 
@@ -15,7 +15,7 @@ image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65
 php = "8.4"
 
 [environment.packages]
-"mlocati/ip-lib" = "1.22.3"
+"mlocati/ip-lib" = "1.22.4"
 
 [regenerate]
 setup = "install-php-extensions @composer >/dev/null"
@@ -23,12 +23,12 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 77
+count = 94
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-30
+verified = 2027-01-01
 
 
 [[ability]]

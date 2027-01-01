@@ -3,7 +3,7 @@
 Install the package and validate an IP address with Laravel 0.7.
 
 ```sh
-cargo add laravel-rust-ip-lib@0.1
+cargo add laravel-rust-ip-lib@0.2
 ```
 
 Parse the allowed network once. Reject configuration errors before accepting traffic.

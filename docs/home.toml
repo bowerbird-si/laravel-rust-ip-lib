@@ -1,6 +1,6 @@
 tagline = "Rust port of mlocati/ip-lib for IP networks and Laravel allowlist validation."
 lead = "Test a peer against an allowed subnet or calculate the exact networks between two addresses."
-install = "cargo add laravel-rust-ip-lib@0.1"
+install = "cargo add laravel-rust-ip-lib@0.2"
 
 [[feature]]
 title = "Address parsing"

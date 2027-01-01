@@ -102,7 +102,9 @@ fn php() -> Result<(), Box<dyn std::error::Error>> {
 #[test]
 fn bounds() -> Result<(), Error> {
     let zoned = Range::parse("fe80::1%en0:*", flags::ZONE_ID)?;
-    assert_eq!(zoned.to_string(), "fe80::*");
+    assert_eq!(zoned.kind(), Kind::Single);
+    assert_eq!(zoned.start(), zoned.end());
+    assert_eq!(Range::parse("[::1]:*", flags::PORT), Err(Error::Invalid));
     assert_eq!(zoned.start().to_string(), "fe80::1");
     let r: Range = "::/0".parse()?;
     assert_eq!(r.split(128, false), Err(Error::Limit));

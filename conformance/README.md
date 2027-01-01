@@ -7,7 +7,7 @@ output with those fixtures.
 ```text
 conformance/
 ├── cases/       inputs, one case per call or scenario, each with a stable id
-├── php/         the Composer project that pins mlocati/ip-lib 1.22.3
+├── php/         the Composer project that pins mlocati/ip-lib 1.22.4
 ├── fixtures/    PHP's output, generated and committed, with provenance
 └── generate.sh  the regeneration command named in parity.toml
 ```
