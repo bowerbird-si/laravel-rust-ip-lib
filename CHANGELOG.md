@@ -6,6 +6,8 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Changed
 
 - **Breaking:** IPv6 wildcards now apply only to the address, as in mlocati/ip-lib 1.22.4.

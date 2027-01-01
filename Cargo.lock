@@ -1837,7 +1837,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-ip-lib"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "laravel-rust",
  "laravel-rust-ip-lib-core",
@@ -1847,7 +1847,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-ip-lib-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
 ]
